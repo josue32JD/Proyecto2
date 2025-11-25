@@ -1,0 +1,113 @@
+﻿@{
+    ViewData["Title"] = "Registrar Estudiante";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Registrar Nuevo Estudiante</h4>
+        </div>
+        <div class="card-body">
+            <form id="FormularioEstudiante">
+                <div class="row">
+                    <!-- Identificación -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Identificacion" class="form-label">Identificación *</label>
+                        <input type="text" class="form-control" id="Identificacion"
+                               maxlength="9" placeholder="9 dígitos" />
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Email" class="form-label">Correo Electrónico *</label>
+                        <input type="email" class="form-control" id="Email"
+                               placeholder="ejemplo@correo.com" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Nombre -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Nombre" class="form-label">Nombre *</label>
+                        <input type="text" class="form-control" id="Nombre" />
+                    </div>
+
+                    <!-- Apellidos -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Apellidos" class="form-label">Apellidos *</label>
+                        <input type="text" class="form-control" id="Apellidos" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Fecha Nacimiento -->
+                    <div class="col-md-6 mb-3">
+                        <label for="FechaNacimiento" class="form-label">Fecha de Nacimiento *</label>
+                        <input type="date" class="form-control" id="FechaNacimiento" />
+                    </div>
+
+                    <!-- Cuatrimestre -->
+                    <div class="col-md-6 mb-3">
+                        <label for="ddlCuatrimestre" class="form-label">Cuatrimestre *</label>
+                        <select class="form-select" id="ddlCuatrimestre">
+                            <option value="">Seleccione...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Provincia -->
+                    <div class="col-md-4 mb-3">
+                        <label for="Provincia" class="form-label">Provincia *</label>
+                        <input type="text" class="form-control" id="Provincia" />
+                    </div>
+
+                    <!-- Cantón -->
+                    <div class="col-md-4 mb-3">
+                        <label for="Canton" class="form-label">Cantón *</label>
+                        <input type="text" class="form-control" id="Canton" />
+                    </div>
+
+                    <!-- Distrito -->
+                    <div class="col-md-4 mb-3">
+                        <label for="Distrito" class="form-label">Distrito *</label>
+                        <input type="text" class="form-control" id="Distrito" />
+                    </div>
+                </div>
+
+                <!-- Cursos -->
+                <div class="mb-3">
+                    <label class="form-label">Cursos a Matricular *</label>
+                    <div class="mb-2">
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="btnSeleccionarTodos">
+                            Seleccionar Todos
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnDeseleccionarTodos">
+                            Deseleccionar Todos
+                        </button>
+                    </div>
+                    <div id="divCursos" class="border p-3 rounded">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="/Estudiantes/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <span id="btnTexto"><i class="bi bi-save"></i> Registrar</span>
+                        <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/EstudiantesCreate.js" asp-append-version="true"></script>
+}

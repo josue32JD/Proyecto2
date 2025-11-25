@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Bitácora de Actividades";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-journal-text"></i> Bitácora de Actividades del Sistema
+            </h4>
+        </div>
+        <div class="card-body">
+
+            <!-- Filtros -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <label for="filtroUsuario" class="form-label">Usuario:</label>
+                    <input type="text" id="filtroUsuario" class="form-control" placeholder="Nombre de usuario">
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroModulo" class="form-label">Módulo:</label>
+                    <select id="filtroModulo" class="form-select">
+                        <option value="">Seleccione un módulo</option>
+                        <option value="Loggin">Loggin</option>
+                        <option value="Estudiantes">Estudiantes</option>
+                        <option value="Evaluaciones">Evaluaciones</option>
+                        <option value="Cursos">Cursos</option>
+                        <option value="Cuatrimestres">Cuatrimestres</option>
+                        <option value="Docentes">Docentes</option>
+                        <option value="Roles">Roles</option>
+                        <option value="Usuarios">Usuarios</option>
+                        <option value="DocentesCursos">Docentes-Cursos</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="filtroFechaInicio" class="form-label">Fecha Inicio opcional:</label>
+                    <input type="date" id="filtroFechaInicio" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label for="filtroFechaFin" class="form-label">Fecha Fin opcional:</label>
+                    <input type="date" id="filtroFechaFin" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">&nbsp;</label>
+                    <button id="btnFiltrar" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Buscar
+                    </button>
+                </div>
+            </div>
+
+               
+            </div>
+
+            <!-- Spinner -->
+            <div id="spinner" class="text-center d-none">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+
+            <!-- Tabla de registros -->
+            <div class="table-responsive">
+                <table class="table table-striped table-hover" id="tablaBitacora">
+                    <thead class="table-dark">
+                        <tr>
+                            <th width="15%">Fecha/Hora</th>
+                            <th width="12%">Usuario</th>
+                            <th width="13%">Módulo</th>
+                            <th>Acción</th>
+                            <th width="12%">IP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se llena con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mensaje sin datos -->
+            <div id="sinDatos" class="alert alert-info text-center d-none">
+                <i class="bi bi-info-circle"></i> No hay registros para mostrar. Use los filtros para buscar.
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/BitacoraIndex.js" asp-append-version="true"></script>
+}

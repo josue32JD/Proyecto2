@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Detalles del Curso";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <i class="fas fa-info-circle"></i> Detalles del Curso
+                </h4>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Contenido cargado dinámicamente -->
+            <div id="detallesContenido">
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <p class="mt-2">Cargando información del curso...</p>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="mt-4 text-center">
+                <a href="/Cursos/Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver a la lista
+                </a>
+                <a href="#" id="btnEditar" class="btn btn-warning solo-admin">
+                    <i class="fas fa-edit"></i> Editar Curso
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script>
+        var idCurso = @ViewBag.IdCurso;
+    </script>
+    <script src="~/js/CursosDetails.js" asp-append-version="true"></script>
+}

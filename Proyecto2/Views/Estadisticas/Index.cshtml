@@ -1,0 +1,122 @@
+﻿@{
+    ViewData["Title"] = "Estadísticas Académicas";
+}
+
+<div class="container mt-4">
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-bar-chart"></i> Estadísticas Académicas
+            </h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <!-- Cuatrimestre -->
+                <div class="col-md-5 mb-3">
+                    <label for="cmbCuatrimestre" class="form-label">Cuatrimestre:</label>
+                    <select id="cmbCuatrimestre" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                    </select>
+                </div>
+
+                <!-- Curso -->
+                <div class="col-md-5 mb-3">
+                    <label for="cmbCurso" class="form-label">Curso:</label>
+                    <select id="cmbCurso" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                    </select>
+                </div>
+
+                <!-- Botón -->
+                <div class="col-md-2 mb-3">
+                    <label class="form-label">&nbsp;</label>
+                    <button id="btnConsultar" class="btn btn-success w-100">
+                        <i class="bi bi-search"></i> Consultar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spinner -->
+    <div id="spinner" class="text-center d-none">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p>Calculando estadísticas...</p>
+    </div>
+
+    <!-- Resultados -->
+    <div id="resultados" class="d-none">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Resultados</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th width="50%">Total de Estudiantes:</th>
+                            <td id="totalEstudiantes" class="fw-bold">0</td>
+                        </tr>
+                        <tr>
+                            <th>Estudiantes Evaluados:</th>
+                            <td>
+                                <span id="evaluados" class="fw-bold">0</span>
+                                (<span id="porcParticipacion">0</span>%)
+                            </td>
+                        </tr>
+                        <tr class="table-success">
+                            <th>Aprobados:</th>
+                            <td>
+                                <span id="aprobados" class="fw-bold">0</span>
+                                (<span id="porcAprobados">0</span>%)
+                            </td>
+                        </tr>
+                        <tr class="table-danger">
+                            <th>Reprobados:</th>
+                            <td>
+                                <span id="reprobados" class="fw-bold">0</span>
+                                (<span id="porcReprobados">0</span>%)
+                            </td>
+                        </tr>
+                        <tr class="table-warning">
+                            <th>Promedio General:</th>
+                            <td id="promedio" class="fw-bold">0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h6 class="mt-4 mb-3">Niveles de Participación:</h6>
+                <table class="table table-sm table-bordered">
+                    <tbody>
+                        <tr>
+                            <th width="50%">Alta:</th>
+                            <td id="partAlta">0</td>
+                        </tr>
+                        <tr>
+                            <th>Media:</th>
+                            <td id="partMedia">0</td>
+                        </tr>
+                        <tr>
+                            <th>Baja:</th>
+                            <td id="partBaja">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje cuando no hay datos -->
+    <div id="sinDatos" class="alert alert-warning d-none">
+        <i class="bi bi-info-circle"></i> Seleccione un cuatrimestre y curso para ver las estadísticas.
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/EstadisticasIndex.js" asp-append-version="true"></script>
+}

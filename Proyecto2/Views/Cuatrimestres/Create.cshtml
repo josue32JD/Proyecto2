@@ -1,0 +1,75 @@
+﻿
+@{
+    ViewBag.Title = "Registrar Cuatrimestre";
+}
+
+<div class="card p-4 shadow-sm">
+
+    <form id="FormularioCuatrimestre" class="form-horizontal">
+
+        <br />
+
+        <!-- Campo Nombre -->
+        <div class="form-group">
+            <label for="Nombre" class="control-label col-md-2">Nombre del Cuatrimestre</label>
+            <div class="col-md-10">
+                <input type="text" id="Nombre" name="Nombre" class="form-control" required />
+            </div>
+        </div>
+
+        <!-- Campo Año -->
+        <div class="form-group">
+            <label for="Ano" class="control-label col-md-2">Año</label>
+            <div class="col-md-10">
+                <input type="number" id="Ano" name="Ano" class="form-control"
+                       min="2000" max="2100" required />
+            </div>
+        </div>
+
+        <!-- Campo Número -->
+        <div class="form-group">
+            <label for="Numero" class="control-label col-md-2">Número de Cuatrimestre</label>
+            <div class="col-md-10">
+                <input type="number" id="Numero" name="Numero" class="form-control"
+                       min="1" max="4" required />
+            </div>
+        </div>
+
+        <!-- Campo Fecha de Inicio -->
+        <div class="form-group">
+            <label for="FechaInicio" class="control-label col-md-2">Fecha de Inicio</label>
+            <div class="col-md-10">
+                <input type="date" id="FechaInicio" name="FechaInicio" class="form-control" required />
+            </div>
+        </div>
+
+        <!-- Campo Fecha de Finalización -->
+        <div class="form-group">
+            <label for="FechaFin" class="control-label col-md-2">Fecha de Finalización</label>
+            <div class="col-md-10">
+                <input type="date" id="FechaFin" name="FechaFin" class="form-control" required />
+            </div>
+        </div>
+
+        <!-- Campo Activo -->
+        <input type="hidden" name="Activo" id="Activo" value="true" />
+
+        <!-- Botón Registrar -->
+        <div class="form-group mt-3">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Registrar" class="btn btn-primary" />
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+<div class="mt-3">
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/CuatrimestresCreate.js" asp-append-version="true"></script>
+}

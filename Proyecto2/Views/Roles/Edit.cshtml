@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Editar Rol";
+    var idRol = ViewBag.IdRol;
+}
+
+<div class="container mt-4">
+    <!-- Spinner mientras carga -->
+    <div id="spinner" class="text-center">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p>Cargando rol...</p>
+    </div>
+
+    <!-- Contenido -->
+    <div id="contenido" class="d-none">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-pencil"></i> Editar Rol
+                </h4>
+            </div>
+            <div class="card-body">
+
+                <form id="FormularioRol">
+                    <!-- ID oculto -->
+                    <input type="hidden" id="IdRol">
+
+                    <!-- Nombre del Rol -->
+                    <div class="mb-3">
+                        <label for="NombreRol" class="form-label">Nombre del Rol <span class="text-danger">*</span></label>
+                        <input type="text" id="NombreRol" class="form-control">
+                    </div>
+
+                    <!-- Descripción -->
+                    <div class="mb-3">
+                        <label for="Descripcion" class="form-label">Descripción</label>
+                        <textarea id="Descripcion" class="form-control" rows="3" maxlength="200"></textarea>
+                    </div>
+
+                    <!-- Estado -->
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="Activo">
+                            <label class="form-check-label" for="Activo">
+                                Activo
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Roles/Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <span id="btnTexto"><i class="bi bi-save"></i> Actualizar</span>
+                            <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script>
+        var idRol = @idRol;
+    </script>
+    <script src="~/js/RolesEdit.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Detalle del Estudiante";
+    var idEstudiante = ViewBag.IdEstudiante;
+}
+
+<div class="container mt-4">
+    <!-- Spinner mientras carga -->
+    <div id="spinner" class="text-center">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p>Cargando información del estudiante...</p>
+    </div>
+
+    <!-- Contenido (oculto hasta que cargue) -->
+    <div id="contenido" class="d-none">
+
+        <!-- Información Básica del Estudiante -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Información del Estudiante</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-5">Identificación:</dt>
+                            <dd class="col-sm-7" id="identificacion"></dd>
+
+                            <dt class="col-sm-5">Nombre Completo:</dt>
+                            <dd class="col-sm-7" id="nombreCompleto"></dd>
+
+                            <dt class="col-sm-5">Fecha de Nacimiento:</dt>
+                            <dd class="col-sm-7" id="fechaNacimiento"></dd>
+
+                            <dt class="col-sm-5">Email:</dt>
+                            <dd class="col-sm-7" id="email"></dd>
+                        </dl>
+                    </div>
+
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-5">Provincia:</dt>
+                            <dd class="col-sm-7" id="provincia"></dd>
+
+                            <dt class="col-sm-5">Cantón:</dt>
+                            <dd class="col-sm-7" id="canton"></dd>
+
+                            <dt class="col-sm-5">Distrito:</dt>
+                            <dd class="col-sm-7" id="distrito"></dd>
+
+                            <dt class="col-sm-5">Estado:</dt>
+                            <dd class="col-sm-7" id="estado"></dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen Académico -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Resumen Académico</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th width="50%">Total de Cursos:</th>
+                            <td id="totalCursos" class="fw-bold">0</td>
+                        </tr>
+                        <tr>
+                            <th>Cursos Aprobados:</th>
+                            <td id="cursosAprobados" class="fw-bold text-success">0</td>
+                        </tr>
+                        <tr>
+                            <th>Cursos Reprobados:</th>
+                            <td id="cursosReprobados" class="fw-bold text-danger">0</td>
+                        </tr>
+                        <tr>
+                            <th>Promedio General:</th>
+                            <td id="promedioGeneral" class="fw-bold">0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Historial Académico -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Historial Académico por Cuatrimestre</h5>
+            </div>
+            <div class="card-body">
+                <div id="historialPorCuatrimestre">
+                  
+                </div>
+
+                <!-- Mensaje si no hay datos -->
+                <div id="sinHistorial" class="alert alert-info d-none">
+                    El estudiante no tiene historial académico registrado.
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="mt-3">
+            <a href="/Estudiantes/Index" class="btn btn-secondary">Volver al Listado</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script>
+        var idEstudiante = @idEstudiante;
+    </script>
+    <script src="~/js/EstudiantesDetailsH.js" asp-append-version="true"></script>
+}

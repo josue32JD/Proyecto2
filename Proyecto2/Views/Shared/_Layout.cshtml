@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema Académico</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Proyecto2.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-primary navbar-dark box-shadow mb-3">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Menú -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item solo-admin-coordinador-docente">
+                            <a class="nav-link" asp-controller="Estudiantes" asp-action="Index">
+                                <i class="bi bi-people"></i> Estudiantes
+                            </a>
+                        </li>
+
+                        <li class="nav-item solo-admin-coordinador-docente">
+                            <a class="nav-link" asp-controller="Evaluaciones" asp-action="Index">
+                                <i class="bi bi-clipboard-check"></i> Evaluaciones
+                            </a>
+                        </li>
+
+                        <li class="nav-item solo-admin-coordinador">
+                            <a class="nav-link" asp-controller="Docentes" asp-action="Index">
+                                <i class="bi bi-person-badge"></i> Docentes
+                            </a>
+                        </li>
+
+                        <li class="nav-item solo-admin-coordinador-docente">
+                            <a class="nav-link" asp-controller="Estadisticas" asp-action="Index">
+                                <i class="bi bi-bar-chart"></i> Estadísticas
+                            </a>
+                        </li>
+
+                        <!-- Dropdown: Administración (SOLO ADMIN) -->
+                        <li class="nav-item dropdown solo-admin">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-gear"></i> Administración
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Roles" asp-action="Index">
+                                        <i class="bi bi-shield-lock"></i> Gestión de Roles
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="AsignarRoles" asp-action="Index">
+                                        <i class="bi bi-person-gear"></i> Gestión de Usuarios y Roles
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="DocentesCursos" asp-action="Index">
+                                        <i class="bi bi-person-lines-fill"></i> Asignar Docentes a Cursos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Cursos" asp-action="Index">
+                                        <i class="bi bi-book"></i> Cursos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Cuatrimestres" asp-action="Index">
+                                        <i class="bi bi-calendar3"></i> Cuatrimestres
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Bitacora" asp-action="Index">
+                                        <i class="bi bi-journal-text"></i> Bitácora
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <!-- Usuario logueado (derecha) -->
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i> <span id="nombreUsuario">Usuario</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li>
+                                    <a class="dropdown-item disabled" href="#">
+                                        <small class="text-muted">Roles:</small><br>
+                                        <strong id="rolesUsuario">-</strong>
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="#" onclick="cerrarSesion(); return false;">
+                                        <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5">
+        <div class="container text-center">
+            &copy; 2025 - Sistema Académico - Universidad
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Script para mostrar usuario logueado y aplicar permisos -->
+    <script>
+        $(document).ready(function () {
+            // Obtener datos del usuario logueado
+            var usuario = localStorage.getItem('usuario');
+            var roles = localStorage.getItem('roles');
+
+            if (usuario) {
+                $('#nombreUsuario').text(usuario);
+            }
+
+            if (roles) {
+                var rolesArray = JSON.parse(roles);
+                $('#rolesUsuario').text(rolesArray.join(', '));
+            }
+
+            // Aplicar permisos después de cargar los datos
+            aplicarPermisosUI();
+        });
+
+        // Función para cerrar sesión
+        function cerrarSesion() {
+            if (confirm('¿Estás seguro de cerrar sesión?')) {
+                localStorage.clear();
+                window.location.href = '/Loggin/Create';
+            }
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

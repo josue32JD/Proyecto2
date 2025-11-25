@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Listado de Cuatrimestres";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Listado de Cuatrimestres</h4>
+        </div>
+        <div class="card-body">
+            <!-- Botón Crear -->
+            <div class="mb-3 solo-admin-coordinador">
+                <a href="/Cuatrimestres/Create" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Registrar Cuatrimestre
+                </a>
+            </div>
+
+            <!-- Tabla de docentes -->
+            <div class="table-responsive">
+                <table class="table table-striped table-hover" id="tablaCuatrimestres">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Año</th>
+                            <th>Activo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                     
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mensaje cuando no hay datos -->
+            <div id="sinDatos" class="alert alert-info text-center d-none">
+                No hay docentes registrados
+            </div>
+
+            <!-- Spinner mientras carga -->
+            <div id="spinner" class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/CuatrimestresIndex.js" asp-append-version="true"></script>
+}

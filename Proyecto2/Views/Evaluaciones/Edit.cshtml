@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Editar Evaluación";
+    var idEvaluacion = ViewBag.IdEvaluacion;
+}
+
+<div class="container mt-4">
+    <!-- Spinner mientras carga -->
+    <div id="spinner" class="text-center">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p>Cargando evaluación...</p>
+    </div>
+
+    <!-- Contenido (oculto hasta que cargue) -->
+    <div id="contenido" class="d-none">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-pencil"></i> Editar Evaluación Académica
+                </h4>
+            </div>
+            <div class="card-body">
+
+                <!-- Información del estudiante -->
+                <div id="infoEstudiante" class="alert alert-info">
+                    <h5><i class="bi bi-person"></i> Estudiante:</h5>
+                    <p class="mb-0">
+                        <strong id="nombreEstudiante"></strong><br />
+                        ID: <span id="idEstudianteTexto"></span>
+                    </p>
+                </div>
+
+                <!-- Formulario -->
+                <form id="FormularioEvaluacion">
+                    <!-- IDs ocultos -->
+                    <input type="hidden" id="IdEvaluacion" />
+                    <input type="hidden" id="IdEstudiante" />
+
+                    <!-- Selección de Curso -->
+                    <div class="mb-3">
+                        <label for="IdMatricula" class="form-label">
+                            Curso a Evaluar <span class="text-danger">*</span>
+                        </label>
+                        <select id="IdMatricula" class="form-select">
+                            <option value="">-- Seleccione un curso --</option>
+                        </select>
+                        <small class="text-muted">Seleccione el curso que desea evaluar</small>
+                    </div>
+
+                    <div class="row">
+                        <!-- Nota -->
+                        <div class="col-md-4 mb-3">
+                            <label for="Nota" class="form-label">
+                                Nota (0-10) <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" id="Nota" class="form-control" />
+                            <small class="text-muted">Escala de 0 a 10</small>
+                        </div>
+
+                        <!-- Tipo de Participación -->
+                        <div class="col-md-4 mb-3">
+                            <label for="TipoParticipacion" class="form-label">Tipo de Participación</label>
+                            <select id="TipoParticipacion" class="form-select">
+                                <option value="">Seleccione...</option>
+                                <option value="Alta">Alta</option>
+                                <option value="Media">Media</option>
+                                <option value="Baja">Baja</option>
+                            </select>
+                        </div>
+
+                        <!-- Estado (calculado automáticamente) -->
+                        <div class="col-md-4 mb-3">
+                            <label for="Estado" class="form-label">Estado</label>
+                            <input type="text" id="Estado" class="form-control" readonly />
+                            <small class="text-muted">Aprobado si nota ≥ 7</small>
+                        </div>
+                    </div>
+
+                    <!-- Observaciones -->
+                    <div class="mb-3">
+                        <label for="Observaciones" class="form-label">Observaciones</label>
+                        <textarea id="Observaciones" class="form-control" rows="4" maxlength="500"></textarea>
+                        <small class="text-muted">Máximo 500 caracteres</small>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Evaluaciones/Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning solo-admin-coordinador">
+                            <span id="btnTexto"><i class="bi bi-save"></i> Actualizar Evaluación</span>
+                            <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script>
+        var idEvaluacion = @idEvaluacion;
+    </script>
+    <script src="~/js/EvaluacionesEdit.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,35 @@
+﻿@{
+    ViewBag.Title = "Evaluación de Estudiantes";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"></h4>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Busque al estudiante que desea evaluar</p>
+
+            <!-- Buscador -->
+            <div class="form-group">
+                <label for="txtBuscar">Buscar Estudiante</label>
+                <input type="text" id="txtBuscar"
+                       class="form-control form-control-lg"
+                       placeholder="Ingrese nombre, apellido o identificación (mínimo 3 caracteres)"
+                       autocomplete="off" />
+                <small class="form-text text-muted">
+                    Los resultados aparecerán automáticamente mientras escribe
+                </small>
+            </div>
+
+            <!-- Resultados de búsqueda -->
+            <div id="resultadosBusqueda" class="mt-4"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/EvaluacionesBuscador.js" asp-append-version="true"></script>
+}

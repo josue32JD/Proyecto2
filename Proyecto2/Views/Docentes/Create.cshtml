@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Title = "Registro de Docente";
+}
+
+<div class="card p-3 shadow-sm">
+
+    <form id="FormularioDocente" class="form-horizontal">
+
+        <hr />
+
+        <div class="form-group">
+            <label for="Usuario" class="control-label col-md-2">Usuario</label>
+            <div class="col-md-10">
+                <input type="text" id="Usuario" class="form-control" />
+                <span id="usuarioError" class="text-danger d-none"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Nombre" class="control-label col-md-2">Nombre</label>
+            <div class="col-md-10">
+                <input type="text" id="Nombre" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Apellidos" class="control-label col-md-2">Apellidos</label>
+            <div class="col-md-10">
+                <input type="text" id="Apellidos" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Email" class="control-label col-md-2">Email</label>
+            <div class="col-md-10">
+                <input type="email" id="Email" class="form-control" />
+            </div>
+        </div>
+
+        <input type="hidden" id="Activo" value="true" />
+
+        <div class="form-group">
+            <label for="password" class="control-label col-md-2">Contraseña</label>
+            <div class="col-md-10">
+                <input type="password" id="password" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="ConfirmarContrasena" class="control-label col-md-2">Confirmar Contraseña</label>
+            <div class="col-md-10">
+                <input type="password" id="ConfirmarContrasena" class="form-control" />
+                <span id="passwordError" class="text-danger d-none"></span>
+            </div>
+        </div>
+
+        <div class="form-group mt-3">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-primary">Registrar</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/URL.js" asp-append-version="true"></script>
+    <script src="~/js/Verificacion.js" asp-append-version="true"></script>
+    <script src="~/js/DocentesCreate.js" asp-append-version="true"></script>
+}
